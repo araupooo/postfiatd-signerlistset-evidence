@@ -1,0 +1,289 @@
+{
+  "cases": [
+    {
+      "case": "format_quorum_required_entries_optional",
+      "detail": "sfSignerQuorum plus common required fields is format ok without sfSignerEntries (destroy shape)",
+      "pass": true
+    },
+    {
+      "case": "format_missing_quorum_rejected",
+      "detail": "sfSignerQuorum absent: construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "gate_no_amendment_never_disabled",
+      "detail": "amendment uint256{} maps to no feature: type gate passes regardless of enabled state",
+      "pass": true
+    },
+    {
+      "case": "flags_universal_only_with_fix",
+      "detail": "fixInvalidTxFlags on: universal bits pass, any other bit is temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_any_bit_allowed_without_fix",
+      "detail": "fixInvalidTxFlags off: mask 0 allows any flag bits",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn without featureBatch -> temINVALID_FLAG in either mask state",
+      "pass": true
+    },
+    {
+      "case": "determine_set_quorum_and_entries_sorted",
+      "detail": "quorum > 0 with entries is set; signers sorted by account for later stages",
+      "pass": true
+    },
+    {
+      "case": "determine_destroy_quorum_zero_no_entries",
+      "detail": "quorum 0 without sfSignerEntries is destroy",
+      "pass": true
+    },
+    {
+      "case": "determine_unknown_quorum_without_entries",
+      "detail": "quorum > 0 without entries is unknown -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "determine_unknown_zero_quorum_with_entries",
+      "detail": "quorum 0 with entries present, even empty, is unknown -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "determine_empty_entries_set_count_malformed",
+      "detail": "quorum > 0 with an empty entries array reaches validation and fails the minimum count",
+      "pass": true
+    },
+    {
+      "case": "deserialize_wrong_inner_name_malformed",
+      "detail": "an entry whose field name is not sfSignerEntry -> temMALFORMED from deserialize, before validation",
+      "pass": true
+    },
+    {
+      "case": "validate_count_8_without_expanded_ok",
+      "detail": "8 signers pass without featureExpandedSignerList",
+      "pass": true
+    },
+    {
+      "case": "validate_count_9_without_expanded_malformed",
+      "detail": "9 signers without the feature -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "validate_count_9_and_32_with_expanded_ok",
+      "detail": "9 and 32 signers pass with featureExpandedSignerList",
+      "pass": true
+    },
+    {
+      "case": "validate_count_33_with_expanded_malformed",
+      "detail": "33 signers exceed even the expanded maximum",
+      "pass": true
+    },
+    {
+      "case": "validate_duplicate_signer_bad_signer",
+      "detail": "duplicate signer account, any weight or tag -> temBAD_SIGNER after sorting",
+      "pass": true
+    },
+    {
+      "case": "validate_zero_weight_bad_weight",
+      "detail": "a signer weight of zero -> temBAD_WEIGHT",
+      "pass": true
+    },
+    {
+      "case": "validate_max_weight_ok",
+      "detail": "weight 65535 (UINT16 maximum) is accepted",
+      "pass": true
+    },
+    {
+      "case": "validate_self_signer_bad_signer",
+      "detail": "signer equal to the transaction account -> temBAD_SIGNER",
+      "pass": true
+    },
+    {
+      "case": "validate_phantom_signer_ok",
+      "detail": "signer accounts need not exist in the ledger",
+      "pass": true
+    },
+    {
+      "case": "validate_tag_without_expanded_malformed",
+      "detail": "sfWalletLocator tag without featureExpandedSignerList -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "validate_tag_with_expanded_ok",
+      "detail": "tag with the feature passes validation",
+      "pass": true
+    },
+    {
+      "case": "validate_quorum_equal_total_weight_ok",
+      "detail": "quorum equal to total weight is reachable",
+      "pass": true
+    },
+    {
+      "case": "validate_quorum_above_total_bad_quorum",
+      "detail": "quorum one above total weight -> temBAD_QUORUM",
+      "pass": true
+    },
+    {
+      "case": "validate_quorum_uint32_max_bad_quorum",
+      "detail": "quorum 4294967295 against small weights -> temBAD_QUORUM; the accumulator is 64-bit",
+      "pass": true
+    },
+    {
+      "case": "validate_count_before_duplicate",
+      "detail": "9 entries with duplicates and no expanded feature fail on count first: temMALFORMED, not temBAD_SIGNER",
+      "pass": true
+    },
+    {
+      "case": "validate_duplicate_before_weight_and_self",
+      "detail": "duplicate check precedes the per-signer loop",
+      "pass": true
+    },
+    {
+      "case": "validate_sorted_loop_order",
+      "detail": "per-signer loop runs in sorted account order: an earlier tag failure masks a later zero weight, and weight precedes self within one entry",
+      "pass": true
+    },
+    {
+      "case": "replace_create_multisign_reserve_owner_plus1",
+      "detail": "featureMultiSignReserve on: owner count +1 and lsfOneOwnerCount stored",
+      "pass": true
+    },
+    {
+      "case": "replace_create_legacy_one_signer_owner_plus3",
+      "detail": "feature off, 1 signer: owner count +(2+1), no flags field stored",
+      "pass": true
+    },
+    {
+      "case": "replace_create_legacy_eight_signers_owner_plus10",
+      "detail": "feature off, 8 signers: owner count +(2+8)",
+      "pass": true
+    },
+    {
+      "case": "replace_existing_one_owner_net_zero",
+      "detail": "replacing a one-owner-count list under the feature nets owner count 0 and erases the old list first",
+      "pass": true
+    },
+    {
+      "case": "replace_legacy_old_new_feature_owner_delta",
+      "detail": "legacy 8-entry old list replaced under the feature: -10 then +1",
+      "pass": true
+    },
+    {
+      "case": "replace_reserve_exact_prior_balance_passes",
+      "detail": "prior balance equal to the new reserve passes; the fee may dip into reserve",
+      "pass": true
+    },
+    {
+      "case": "replace_reserve_below_insufficient_after_removal",
+      "detail": "prior balance below reserve -> tecINSUFFICIENT_RESERVE, after the old list removal effect in-function",
+      "pass": true
+    },
+    {
+      "case": "replace_old_removal_failure_propagates",
+      "detail": "old-list directory removal failure -> tefBAD_LEDGER before reserve or insert",
+      "pass": true
+    },
+    {
+      "case": "replace_account_missing_internal",
+      "detail": "account entry absent after old removal -> tefINTERNAL",
+      "pass": true
+    },
+    {
+      "case": "replace_dir_full_after_insert",
+      "detail": "owner-dir insert failure -> tecDIR_FULL after the entry insert, before owner count adjustment",
+      "pass": true
+    },
+    {
+      "case": "write_owner_field_fix_gated",
+      "detail": "sfOwner written only with fixIncludeKeyletFields",
+      "pass": true
+    },
+    {
+      "case": "write_quorum_list_id_zero_and_entries",
+      "detail": "stored quorum, sfSignerListID always 0, entries in sorted order with weights",
+      "pass": true
+    },
+    {
+      "case": "write_tag_only_with_expanded_feature",
+      "detail": "tag stored as sfWalletLocator only with featureExpandedSignerList, even if present in input",
+      "pass": true
+    },
+    {
+      "case": "write_owner_node_set_by_caller_after_dir",
+      "detail": "sfOwnerNode appears only after successful directory insertion in replace",
+      "pass": true
+    },
+    {
+      "case": "destroy_master_enabled_removes_list",
+      "detail": "master enabled: list removed, owner count -1 for a one-owner-count list, erase last",
+      "pass": true
+    },
+    {
+      "case": "destroy_no_list_master_enabled_success",
+      "detail": "destroying an absent list is tesSUCCESS with no effects",
+      "pass": true
+    },
+    {
+      "case": "destroy_disable_master_no_regular_no_alternative",
+      "detail": "lsfDisableMaster without sfRegularKey -> tecNO_ALTERNATIVE_KEY",
+      "pass": true
+    },
+    {
+      "case": "destroy_disable_master_with_regular_ok",
+      "detail": "lsfDisableMaster with a regular key may destroy",
+      "pass": true
+    },
+    {
+      "case": "destroy_gate_before_list_existence",
+      "detail": "alternative-key gate fires even when no list exists",
+      "pass": true
+    },
+    {
+      "case": "destroy_legacy_list_owner_minus_2plusn",
+      "detail": "legacy stored list releases 2 + stored entry count",
+      "pass": true
+    },
+    {
+      "case": "remove_uses_stored_count_not_transaction",
+      "detail": "removal delta comes from the stored entry count and stored lsfOneOwnerCount flag, not the transaction",
+      "pass": true
+    },
+    {
+      "case": "remove_dir_failure_bad_ledger_no_erase",
+      "detail": "directory removal failure -> tefBAD_LEDGER, no owner delta, no erase",
+      "pass": true
+    },
+    {
+      "case": "destroy_account_missing_internal",
+      "detail": "account entry absent at destroy -> tefINTERNAL before the alternative-key gate",
+      "pass": true
+    },
+    {
+      "case": "apply_unknown_operation_unreachable_malformed",
+      "detail": "doApply default is UNREACHABLE with temMALFORMED; preflight and preCompute exclude unknown",
+      "pass": true
+    },
+    {
+      "case": "flow_precedence_chain",
+      "detail": "format before flags before own preflight before generic preclaim before doApply; base preclaim adds no check",
+      "pass": true
+    },
+    {
+      "case": "flow_full_success_set",
+      "detail": "valid set end to end: tesSUCCESS, stored list with owner node, owner count +1",
+      "pass": true
+    },
+    {
+      "case": "flow_full_success_destroy",
+      "detail": "valid destroy end to end: tesSUCCESS, erased",
+      "pass": true
+    }
+  ],
+  "digest": "4443634bb42452ed3c136f18f41031eb8e328d74b57e7daefbe85e4656b78635",
+  "overall_pass": true,
+  "passed": 56,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 56
+}
